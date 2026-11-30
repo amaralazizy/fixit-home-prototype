@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixIt Home · Prototype</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/shell.css">
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brandline"><strong>FixIt Home</strong><span>Prototype</span></div>
+    <nav class="pages"><a class="on" href="index.html">Prototype</a><a href="design-system.html">Design System</a><a href="gallery.html?lang=en">Screens EN</a><a href="gallery.html?lang=ar">Screens AR</a></nav>
+    <div class="ctl">
+      <div class="seg" id="langSeg"><button data-lang="en">English</button><button data-lang="ar">العربية</button></div>
+      <div class="seg" id="themeSeg"><button data-theme="light">Light</button><button data-theme="dark">Dark</button></div>
+    </div>
+    <h3>Main flow</h3>
+    <ol class="flow" id="flow"></ol>
+    <h3>Simulate</h3>
+    <div class="sims" id="sims"></div>
+    <h3>Jump to any screen</h3>
+    <select id="jump"></select>
+    <button class="reset" id="reset">Restart from splash</button>
+  </aside>
+  <main class="stage">
+    <div class="device"><div id="app" class="app"></div></div>
+    <p class="cap" id="cap"></p>
+  </main>
+</div>
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/illustrations.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/overlays.js"></script>
+<script src="js/app.js"></script>
+<script src="js/shell.js"></script>
+</body>
+</html>

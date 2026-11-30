@@ -1,0 +1,98 @@
+/* FixIt Home — design tokens (the "variables" collection).
+   Every component reads from these; dark mode and text scaling only swap values here. */
+
+:root, .theme-light {
+  /* Brand */
+  --primary: #0F766E;
+  --primary-dark: #0B5A54;
+  --primary-10: rgba(15, 118, 110, 0.10);
+  --primary-20: rgba(15, 118, 110, 0.20);
+  --on-primary: #FFFFFF;
+  --accent: #F59E0B;
+  --accent-15: rgba(245, 158, 11, 0.15);
+  --on-accent: #0F172A;
+
+  /* Neutrals */
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --border: #E2E8F0;
+  --text: #0F172A;
+  --text-2: #475569;
+  --scrim: rgba(15, 23, 42, 0.48);
+
+  /* Semantic. *-text variants keep AA contrast for small text on tinted backgrounds. */
+  --success: #16A34A;
+  --success-bg: #DCFCE7;
+  --success-text: #166534;
+  --warning: #F59E0B;
+  --warning-bg: #FEF3C7;
+  --warning-text: #92400E;
+  --danger: #DC2626;
+  --danger-bg: #FEE2E2;
+  --danger-text: #991B1B;
+  --info: #2563EB;
+  --info-bg: #DBEAFE;
+  --info-text: #1E40AF;
+
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-2: 0 4px 12px rgba(15, 23, 42, 0.10), 0 12px 32px rgba(15, 23, 42, 0.12);
+
+  /* Type scale (multiplied by --ts for dynamic text size) */
+  --ts: 1;
+  --font-en: "Inter", "IBM Plex Sans Arabic", "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-ar: "IBM Plex Sans Arabic", "Cairo", "Inter", system-ui, sans-serif;
+
+  /* Spacing (8-pt grid) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px;
+  --screen-pad: 20px;
+  --card-pad: 16px;
+  --section-gap: 24px;
+
+  /* Shape */
+  --r-card: 16px;
+  --r-btn: 14px;
+  --r-input: 12px;
+  --r-chip: 999px;
+
+  /* Sizes */
+  --h-btn: 56px;
+  --h-btn-2: 48px;
+  --h-tab: 64px;
+  --safe-top: 44px;
+  --safe-bottom: 24px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 250ms;
+}
+
+.theme-dark {
+  --primary: #2DD4BF;
+  --primary-dark: #14B8A6;
+  --primary-10: rgba(45, 212, 191, 0.12);
+  --primary-20: rgba(45, 212, 191, 0.24);
+  --on-primary: #042F2E;
+  --accent: #F59E0B;
+  --accent-15: rgba(245, 158, 11, 0.18);
+
+  --bg: #0B1220;
+  --surface: #111A2E;
+  --surface-2: #17223A;
+  --border: #23314F;
+  --text: #F1F5F9;
+  --text-2: #A8B4C7;
+  --scrim: rgba(0, 0, 0, 0.6);
+
+  --success-bg: rgba(22, 163, 74, 0.18);
+  --success-text: #86EFAC;
+  --warning-bg: rgba(245, 158, 11, 0.18);
+  --warning-text: #FCD34D;
+  --danger: #F87171;
+  --danger-bg: rgba(220, 38, 38, 0.20);
+  --danger-text: #FCA5A5;
+  --info-bg: rgba(37, 99, 235, 0.22);
+  --info-text: #93C5FD;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 8px 32px rgba(0, 0, 0, 0.5);
+}

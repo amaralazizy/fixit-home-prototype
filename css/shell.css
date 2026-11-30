@@ -1,0 +1,34 @@
+/* Presentation shell around the phone (not part of the app design). */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #E9EEF3; color: #0F172A; }
+.shell { display: flex; min-height: 100vh; }
+.side { width: 300px; flex: none; background: #fff; border-right: 1px solid #E2E8F0; padding: 20px; overflow-y: auto; height: 100vh; position: sticky; top: 0; font-size: 14px; }
+.brandline { display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+.brandline strong { font-size: 18px; color: #0F766E; }
+.brandline span { color: #475569; }
+.pages { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.pages a { padding: 6px 10px; border-radius: 8px; background: #F1F5F9; color: #0F172A; text-decoration: none; font-weight: 500; }
+.pages a.on { background: #0F766E; color: #fff; }
+.side h3 { font-size: 12px; text-transform: none; color: #475569; margin: 18px 0 8px; font-weight: 600; }
+.seg { display: flex; background: #F1F5F9; border-radius: 10px; padding: 3px; margin-bottom: 8px; }
+.seg button { flex: 1; border: 0; background: none; padding: 8px; border-radius: 8px; font: inherit; cursor: pointer; }
+.seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 600; }
+.flow { margin: 0; padding: 0; list-style: none; counter-reset: f; }
+.flow li button { width: 100%; text-align: left; border: 0; background: none; padding: 6px 8px; border-radius: 8px; font: inherit; cursor: pointer; display: flex; gap: 8px; color: #0F172A; }
+.flow li button::before { counter-increment: f; content: counter(f); width: 20px; height: 20px; border-radius: 99px; background: #E2E8F0; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.flow li button:hover { background: #F1F5F9; }
+.flow li button.on { background: rgba(15,118,110,.1); color: #0F766E; font-weight: 600; }
+.flow li button.on::before { background: #0F766E; color: #fff; }
+.sims label { display: flex; align-items: center; gap: 8px; padding: 5px 0; cursor: pointer; }
+.sims input { width: 16px; height: 16px; accent-color: #0F766E; }
+select { width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #CBD5E1; font: inherit; }
+.reset { margin-top: 12px; width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #0F766E; background: #fff; color: #0F766E; font: inherit; font-weight: 600; cursor: pointer; }
+.stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; gap: 12px; }
+.device { padding: 12px; background: #0F172A; border-radius: 56px; box-shadow: 0 30px 80px rgba(15,23,42,.35); }
+.device .app { border-radius: 44px; }
+.cap { color: #475569; margin: 0; font-size: 13px; }
+html.embed body { background: transparent; }
+html.embed .side, html.embed .cap { display: none; }
+html.embed .stage { padding: 0; display: block; }
+html.embed .device { padding: 0; background: none; border-radius: 0; box-shadow: none; }
+html.embed .device .app { border-radius: 0; }

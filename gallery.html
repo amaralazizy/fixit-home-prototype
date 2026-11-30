@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixIt Home · Screens</title>
+<link rel="stylesheet" href="css/shell.css">
+<style>
+  body { background: #E9EEF3; }
+  header { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid #E2E8F0; padding: 12px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  header .pages { margin: 0; }
+  header .seg { margin: 0; width: 180px; }
+  main { padding: 8px 24px 48px; }
+  h2 { font-size: 18px; margin: 28px 0 12px; color: #0F172A; }
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; }
+  figure { margin: 0; width: 234px; }
+  .frame { width: 234px; height: 506px; overflow: hidden; border-radius: 18px; background: #fff; box-shadow: 0 8px 24px rgba(15,23,42,.12); position: relative; display: block; }
+  .frame iframe { width: 390px; height: 844px; border: 0; transform: scale(.6); transform-origin: 0 0; pointer-events: none; }
+  figcaption { font-size: 13px; margin-top: 8px; color: #334155; display: flex; justify-content: space-between; gap: 8px; }
+  figcaption a { color: #0F766E; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .rtl figcaption { direction: rtl; font-family: "IBM Plex Sans Arabic", system-ui; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brandline" style="margin:0"><strong>FixIt Home</strong><span id="title"></span></div>
+  <nav class="pages"><a href="index.html">Prototype</a><a href="design-system.html">Design System</a><a id="en" href="gallery.html?lang=en">Screens EN</a><a id="ar" href="gallery.html?lang=ar">Screens AR</a></nav>
+  <div class="seg"><button data-theme="light">Light</button><button data-theme="dark">Dark</button></div>
+</header>
+<main id="main"></main>
+<script src="js/data.js"></script>
+<script>
+  // Preset metadata only; each frame loads the real app in embed mode.
+  const qs = new URLSearchParams(location.search);
+  const lang = qs.get('lang') === 'ar' ? 'ar' : 'en';
+  const theme = qs.get('theme') === 'dark' ? 'dark' : 'light';
+  document.getElementById(lang).classList.add('on');
+  document.getElementById('title').textContent = lang === 'ar' ? 'Screens AR (RTL)' : 'Screens EN (LTR)';
+  document.querySelectorAll('[data-theme]').forEach((b) => {
+    b.classList.toggle('on', b.dataset.theme === theme);
+    b.onclick = () => { location.search = `?lang=${lang}&theme=${b.dataset.theme}`; };
+  });
+  if (lang === 'ar') document.body.classList.add('rtl');
+</script>
+<script>
+  // Pull PRESETS from a hidden app instance so the list never drifts from the app.
+  const probe = document.createElement('iframe');
+  probe.style.display = 'none';
+  probe.src = 'index.html?embed=1&p=home';
+  probe.onload = () => {
+    const App = probe.contentWindow.App;
+    const L = (p) => p[lang === 'ar' ? 1 : 0];
+    document.getElementById('main').innerHTML = App.PRESET_GROUPS.map(([g, name]) => `
+      <h2 ${lang === 'ar' ? 'dir="rtl"' : ''}>${L(name)}</h2>
+      <div class="grid">${Object.entries(App.PRESETS).filter(([, p]) => p.group === g).map(([id, p]) => `
+        <figure><a class="frame" href="index.html?p=${id}&lang=${lang}&theme=${theme}" title="Open in prototype"><iframe loading="lazy" title="${L(p.label)}" src="index.html?embed=1&p=${id}&lang=${lang}&theme=${theme}"></iframe></a>
+        <figcaption><span>${L(p.label)}</span><a href="index.html?p=${id}&lang=${lang}&theme=${theme}">${lang === 'ar' ? 'افتح' : 'Open'}</a></figcaption></figure>`).join('')}</div>`).join('');
+    probe.remove();
+  };
+  document.body.appendChild(probe);
+</script>
+</body>
+</html>

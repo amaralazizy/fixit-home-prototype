@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixIt Home · Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/shell.css">
+<style>
+  body { background: #F1F5F9; }
+  header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid #E2E8F0; padding: 12px 32px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  header .pages { margin: 0; }
+  main { padding: 8px 32px 64px; max-width: 1240px; }
+  h2.sec { font-size: 22px; margin: 40px 0 6px; }
+  p.lead { color: #475569; margin: 0 0 16px; max-width: 760px; font-size: 14px; }
+  h3.sub { font-size: 14px; color: #475569; margin: 20px 0 10px; font-weight: 600; }
+  .app.ds { width: auto; height: auto; overflow: visible; background: transparent; }
+  .panel { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; padding: 20px; }
+  .panel.dark { background: #0B1220; border-color: #23314F; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pair > div > .tag { font-size: 12px; color: #64748B; margin-bottom: 8px; font-family: Inter, sans-serif; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .sw div { border-radius: 12px; overflow: hidden; border: 1px solid #E2E8F0; background: #fff; font-size: 12px; }
+  .sw i { display: block; height: 64px; }
+  .sw span { display: block; padding: 8px 10px; line-height: 1.4; }
+  .sw b { display: block; font-size: 13px; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .icons div { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; border-radius: 12px; background: #F8FAFC; font-size: 11px; color: #475569; text-align: center; }
+  .row-w { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  .w350 { width: 350px; }
+  .phone-frag { position: relative; width: 390px; height: 520px; overflow: hidden; border-radius: 24px; border: 1px solid #E2E8F0; background: var(--bg); }
+  table { border-collapse: collapse; font-size: 13px; width: 100%; }
+  td, th { text-align: left; padding: 8px 10px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+  th { color: #475569; font-weight: 600; }
+  code { font-size: 12px; background: #F1F5F9; padding: 1px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brandline" style="margin:0"><strong>FixIt Home</strong><span>Design System</span></div>
+  <nav class="pages"><a href="index.html">Prototype</a><a class="on" href="design-system.html">Design System</a><a href="gallery.html?lang=en">Screens EN</a><a href="gallery.html?lang=ar">Screens AR</a></nav>
+</header>
+<main id="ds"></main>
+<script>
+  // Minimal state so the shared component functions can render outside the app.
+  var S = { lang: 'en', theme: 'light', brand: 'lg', appliance: 'washer', bscOpen: false, freeUsed: 1, plan: null, offline: false, _animOverlay: false, step: 2 };
+</script>
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/illustrations.js"></script>
+<script>
+const out = [];
+const sec = (t, lead = '') => out.push(`<h2 class="sec">${t}</h2>${lead ? `<p class="lead">${lead}</p>` : ''}`);
+const sub = (t) => out.push(`<h3 class="sub">${t}</h3>`);
+const withLang = (lang, fn, theme = 'light') => { const p = S.lang; S.lang = lang; const h = fn(); S.lang = p; return `<div class="app ds theme-${theme}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}" lang="${lang}">${h}</div>`; };
+const pair = (fn, theme = 'light') => out.push(`<div class="pair"><div class="panel${theme === 'dark' ? ' dark' : ''}"><div class="tag">English · LTR</div>${withLang('en', fn, theme)}</div><div class="panel${theme === 'dark' ? ' dark' : ''}"><div class="tag">العربية · RTL</div>${withLang('ar', fn, theme)}</div></div>`);
+const one = (fn, cls = '') => out.push(`<div class="panel ${cls}">${withLang('en', fn)}</div>`);
+
+/* 1. Color */
+sec('Color variables', 'All colors are variables in <code>css/tokens.css</code>. Dark mode swaps the same names. Primary carries most interactive emphasis, neutrals the rest, red is reserved for safety and danger. <code>*-text</code> variants keep small text at WCAG AA on tinted backgrounds.');
+const swatch = (name, hex, note = '') => `<div><i style="background:${hex}"></i><span><b>${name}</b>${hex}${note ? `<br>${note}` : ''}</span></div>`;
+sub('Light');
+out.push(`<div class="sw">${[
+  ['primary', '#0F766E', 'White text 5.5:1'], ['primary-dark', '#0B5A54', 'Pressed'], ['accent', '#F59E0B', 'Fills, progress, meter. Dark text only'],
+  ['bg', '#F8FAFC'], ['surface', '#FFFFFF', 'Border #E2E8F0'], ['border', '#E2E8F0'], ['text', '#0F172A', '17.9:1 on bg'], ['text-2', '#475569', '7.2:1 on bg'],
+  ['success', '#16A34A', 'Text #166534'], ['warning', '#F59E0B', 'Text #92400E'], ['danger', '#DC2626', '4.8:1 on white'], ['info', '#2563EB', 'Text #1E40AF'],
+].map((s) => swatch(...s)).join('')}</div>`);
+sub('Dark');
+out.push(`<div class="sw">${[['bg', '#0B1220'], ['surface', '#111A2E'], ['text', '#F1F5F9'], ['text-2', '#A8B4C7'], ['primary', '#2DD4BF', 'On-primary #042F2E'], ['border', '#23314F']].map((s) => swatch(...s)).join('')}</div>`);
+
+/* 2. Type */
+sec('Typography', 'Inter for English, IBM Plex Sans Arabic for Arabic (fallback Cairo, then system sans). Sizes scale with the Text size setting through <code>--ts</code>. Body never goes below 16. Text always wraps, never truncates.');
+pair(() => `<div class="stack gap-3">
+  <p class="t-display">${T('Display 28/36 Bold', 'عرض 28/36 عريض')}</p>
+  <p class="t-title">${T('Title 22/28 SemiBold', 'عنوان 22/28 نصف عريض')}</p>
+  <p class="t-heading">${T('Heading 18/24 SemiBold', 'عنوان فرعي 18/24 نصف عريض')}</p>
+  <p class="t-body">${T("Body 16/24 Regular. Let's find the problem.", 'نص 16/24 عادي. يلا نعرف المشكلة.')}</p>
+  <p class="t-caption c-2">${T('Caption 13/18 Regular', 'تعليق 13/18 عادي')}</p></div>`);
+
+/* 3. Spacing, radius, elevation */
+sec('Layout, spacing and shape', '8-pt grid. Screen padding 20, card padding 16, 24 between sections. Radius: cards 16, buttons 14, inputs 12, chips 999. Shadows only on floating elements.');
+out.push(`<div class="panel"><table>
+  <tr><th>Token</th><th>Value</th><th>Use</th></tr>
+  <tr><td><code>--screen-pad</code></td><td>20</td><td>Left and right screen padding</td></tr>
+  <tr><td><code>--card-pad</code></td><td>16</td><td>Inside cards</td></tr>
+  <tr><td><code>--section-gap</code></td><td>24</td><td>Between sections</td></tr>
+  <tr><td><code>--r-card / --r-btn / --r-input / --r-chip</code></td><td>16 / 14 / 12 / 999</td><td>Corner radius</td></tr>
+  <tr><td><code>--h-btn / --h-btn-2</code></td><td>56 / 48</td><td>Primary / secondary button height</td></tr>
+  <tr><td><code>--h-tab</code></td><td>64 + safe area</td><td>Bottom tab bar</td></tr>
+  <tr><td>Touch target</td><td>≥ 48 × 48</td><td>Every control, including chips and icon buttons</td></tr>
+  <tr><td><code>--shadow-1 / --shadow-2</code></td><td>elevation 1 / 2</td><td>Hero card, toast, sheets, floating help button</td></tr>
+  <tr><td>Motion</td><td>250 ms, ease-out</td><td>Screen transitions, sheets, toggles</td></tr>
+</table></div>`);
+
+/* 4. Icons */
+sec('Iconography', 'One family: rounded 2 px stroke on a 24 px grid. Filled versions are used for the active tab. Directional icons mirror in RTL. Every icon in the app sits next to a text label or has an accessible name.');
+out.push(`<div class="panel"><div class="icons">${Object.keys(ICONS).map((k) => `<div>${icon(k, 24)}<span>${k}</span></div>`).join('')}</div></div>`);
+
+/* 5. Components */
+sec('Components', 'Every component below is the same function the screens call (<code>js/ui.js</code>), so the design system and the screens cannot drift apart.');
+sub('Buttons · primary / secondary / text / danger · default, pressed, loading, and "unavailable" with helper text');
+pair(() => `<div class="stack gap-3">
+  ${UI.btn({ label: T('Diagnose', 'شخّص المشكلة'), ic: 'search' })}
+  ${UI.btn({ label: T('Diagnose', 'شخّص المشكلة'), ic: 'search', cls: 'is-pressed' })}
+  ${UI.btn({ label: T('Confirming…', 'جاري التأكيد…'), loading: true })}
+  <div class="btn-wrap">${UI.hint(T('Pick an appliance to continue', 'اختار جهاز عشان تكمّل'))}${UI.btn({ label: T('Diagnose', 'شخّص المشكلة'), ic: 'search' })}</div>
+  ${UI.btn({ label: T('Find a technician', 'دوّر على فني'), kind: 'secondary' })}
+  ${UI.btn({ label: T('Find a technician', 'دوّر على فني'), kind: 'secondary', cls: 'is-pressed' })}
+  ${UI.btn({ label: T('See all', 'عرض الكل'), kind: 'text' })}
+  ${UI.btn({ label: T('Delete account', 'امسح الحساب'), kind: 'danger' })}
+  <div class="btn-wrap">${UI.btn({ label: T('Send report', 'ابعت البلاغ'), disabled: true })}${UI.hint(T("Disabled style is only shown with a reason like this, never on its own.", 'الشكل ده بيظهر بس مع سبب زي ده، عمره ما يظهر لوحده.'))}</div>
+</div>`);
+sub('Inputs, search, chips, toggle, checkbox');
+pair(() => `<div class="stack gap-4">
+  ${UI.search({ ph: T('Search appliance or problem', 'دوّر على جهاز أو مشكلة'), model: 'x', id: 'x' + S.lang })}
+  <div class="field"><label>${T('Model number', 'رقم الموديل')}</label><div class="input">${icon('hash', 20, 'c-2')}<input value="F4R5VYL0W" dir="ltr"></div><span class="t-caption c-2">${T('On the sticker behind or inside the door', 'على الاستيكر اللي ورا الجهاز أو جوّه الباب')}</span></div>
+  <div class="input multi"><textarea placeholder="${T('e.g. It stops mid-cycle', 'مثلًا: بتقف في النص')}"></textarea><button class="icon-btn tinted" aria-label="mic">${icon('mic')}</button></div>
+  <div class="chips">${UI.chip({ label: T('Leaking', 'بيسرّب مياه'), selected: true })}${UI.chip({ label: T('Strange noise', 'صوت غريب') })}${UI.chip({ label: T('Error code', 'كود خطأ') })}</div>
+  <div class="row">${UI.toggle(true, '', 'on')}${UI.toggle(false, '', 'off')}<button class="check-row" style="width:auto"><span class="cbox on">${icon('check', 18)}</span>${T('Unplug the device', 'افصل الجهاز')}</button></div>
+</div>`);
+sub('Appliance card (2-line safe) · brand card · brand chip');
+pair(() => `<div class="stack gap-4">
+  <div class="grid-3">${UI.applCard('vacuum')}${UI.applCard('oven', { selected: true })}${UI.applCard('heater')}</div>
+  <div class="grid-2">${UI.brandCard('blackdecker')}${UI.brandCard('lg', { selected: true })}</div>
+  <div>${UI.brandChip()}</div>
+</div>`);
+sub('Status badges (icon + text, never color alone)');
+pair(() => `<div class="row" style="flex-wrap:wrap;gap:8px">${['progress', 'fixed', 'notfixed', 'open', 'waiting', 'resolved', 'high', 'medium', 'low', 'easy', 'mediumD', 'hard'].map((k) => UI.badge(k)).join('')}${UI.statusPill('samsung')}${UI.statusPill('beko')}</div>`);
+sub('Banners and toast');
+pair(() => `<div class="stack gap-3">
+  ${UI.banner({ kind: 'danger', cls: 'solid', title: T('Not safe for a beginner', 'مش آمن للمبتدئين'), text: T('Keep it unplugged and call a technician.', 'خليه مفصول وكلّم فني.') })}
+  ${UI.banner({ kind: 'warning', ic: 'wifi-off', title: T('No internet. Your progress is saved.', 'مفيش إنترنت. تقدمك محفوظ.') })}
+  ${UI.banner({ kind: 'info', text: T("We're offline now. Leave a message and we'll reply within a few hours.", 'إحنا أوفلاين دلوقتي. سيب رسالتك وهنرد عليك خلال كام ساعة.') })}
+  ${UI.banner({ kind: 'success', text: T('Thanks, that helps us be more accurate.', 'شكرًا، ده بيخلّي التشخيص أدق.') })}
+  <div style="position:relative;height:60px">${UI.toast({ msg: T('Repair deleted', 'التصليح اتمسح'), ic: 'trash', action: { label: T('Undo', 'تراجع'), a: '' } }).replace('class="toast"', 'class="toast" style="position:static;animation:none"')}</div>
+</div>`);
+sub('Progress, free meter, skeleton loader');
+pair(() => `<div class="stack gap-4">${UI.progress(37)}${UI.freeMeter()}${UI.skeleton()}</div>`);
+sub('List items, empty state');
+pair(() => `<div class="stack gap-4"><div class="list">
+  ${UI.li({ ic: 'globe', title: T('Language', 'اللغة'), value: T('English', 'العربية'), a: 'x' })}
+  ${UI.li({ ic: 'moon', title: T('Dark mode', 'الوضع الداكن'), chevron: false, right: UI.toggle(false, '', 'dark') })}
+  ${UI.li({ ic: 'trash', title: T('Delete account', 'مسح الحساب'), danger: true, chevron: false })}</div>
+  <div class="card">${UI.empty({ ic: 'repairs', title: T('No repairs yet', 'لسه مفيش تصليحات'), text: T('When you start a repair it shows up here.', 'لما تبدأ تصليح هيظهر هنا.'), action: UI.btn({ label: T('Start a repair', 'ابدأ تصليح'), ic: 'camera' }) })}</div></div>`);
+sub('Brand support card · full, compact, list row, collapsed');
+pair(() => `<div class="stack gap-4">${UI.brandSupport('samsung', 'full')}${UI.brandSupport('zanussi', 'compact')}<div class="list">${UI.brandSupport('lg', 'row')}${UI.brandSupport('blackdecker', 'row')}</div>${UI.brandSupport('lg', 'collapsed')}</div>`);
+sub('Step card');
+pair(() => { const st = DIAGNOSES.washer.steps[4]; return `<article class="card stack gap-4" style="padding:12px"><div class="step-img">${UI.stepArt('washer', st.ic)}<button class="zoom-btn">${icon('zoom-in', 18)}${T('Zoom', 'تكبير')}</button></div><div class="row" style="align-items:flex-start"><span class="step-num">5</span><div class="stack gap-2"><h2 class="t-heading">${L(st.t)}</h2><p class="t-body">${L(st.d)}</p></div></div></article>`; });
+sub('Top app bar, tab bar, bottom sheet, modal (dark mode shown)');
+pair(() => `<div class="phone-frag" style="display:flex;flex-direction:column">${UI.topbar({ title: T('New repair', 'تصليح جديد') })}<div class="grow"></div>${UI.tabbar('repairs')}
+  ${UI.sheet(`<div class="list">${UI.li({ ic: 'camera', title: T('Camera', 'الكاميرا') })}${UI.li({ ic: 'image', title: T('Gallery', 'الصور') })}${UI.li({ ic: 'file', title: T('Your repair details', 'تفاصيل التصليح') })}</div>`, { title: T('Attach', 'إرفاق') })}</div>`, 'dark');
+pair(() => `<div class="phone-frag">${UI.modal(`<div class="stack gap-3"><span class="tile lg danger">${icon('trash', 26)}</span><h2 class="t-title">${T('Delete your account?', 'تمسح حسابك؟')}</h2><p class="t-body c-2">${T("This can't be undone.", 'ده مينفعش يترجع.')}</p>${UI.btn({ label: T('Delete account', 'امسح الحساب'), kind: 'danger' })}${UI.btn({ label: T('Keep my account', 'خلّي الحساب'), kind: 'text' })}</div>`)}</div>`);
+
+/* 6. Data */
+sec('Brand hotline table', 'Single source: <code>BRANDS</code> in <code>js/data.js</code>. Change a number or hours there and every card, list and chat reply updates. "Available now / Closed" appears only where hours are confirmed (Cairo time).');
+out.push(`<div class="panel"><table><tr><th>Brand</th><th>Hotline</th><th>Hours</th><th>Source</th></tr>${Object.entries(BRANDS).map(([id, b]) => `<tr><td>${b.name[0]} · ${b.name[1]}</td><td>${b.hotline}</td><td>${b.hours ? b.hours[0] : '<i>n/a — card shows "Working hours: see brand site"</i>'}</td><td>${b.site}</td></tr>`).join('')}</table></div>`);
+
+document.getElementById('ds').innerHTML = out.join('');
+</script>
+</body>
+</html>
