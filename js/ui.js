@@ -278,9 +278,5 @@ UI.stepArt = (applianceId, stepIc, big = false) => {
   </div>`;
 };
 
-/* Logo mark: wrench + lightning bolt in a rounded square. */
-UI.mark = (size = 96) => `
-  <div class="mark" style="width:${size}px;height:${size}px" aria-hidden="true">
-    <svg width="${size * 0.62}" height="${size * 0.62}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS.wrench}</svg>
-    <svg style="position:absolute;top:${size * 0.12}px;inset-inline-start:${size * 0.14}px" width="${size * 0.3}" height="${size * 0.3}" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"/></svg>
-  </div>`;
+/* Logo mark (assets/logo.png, cropped from the supplied logo.jpeg). */
+UI.mark = (size = 96) => `<img class="mark-img" src="assets/logo.png" width="${size}" height="${size}" alt="" aria-hidden="true" style="border-radius:20%;box-shadow:var(--shadow-1)">`;

@@ -10,7 +10,7 @@ SCREENS.splash = () => `
   <div class="screen" style="background:var(--primary)" data-a="skipSplash">
     ${UI.statusbar(true)}
     <div class="grow stack center" style="justify-content:center;gap:20px;color:var(--on-primary)">
-      <div style="background:var(--surface);border-radius:32px;padding:4px">${UI.mark(104)}</div>
+      ${UI.mark(144)}
       <h1 class="t-display" style="font-size:32px;line-height:40px">FixIt Home</h1>
       <p class="t-body" style="opacity:.92;max-width:260px;text-align:center">${T('Fix home appliances safely, step by step', 'صلّح أجهزة بيتك بأمان، خطوة بخطوة')}</p>
     </div>

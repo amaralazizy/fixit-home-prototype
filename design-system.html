@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FixIt Home · Design System</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -60,6 +61,11 @@ const sub = (t) => out.push(`<h3 class="sub">${t}</h3>`);
 const withLang = (lang, fn, theme = 'light') => { const p = S.lang; S.lang = lang; const h = fn(); S.lang = p; return `<div class="app ds theme-${theme}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}" lang="${lang}">${h}</div>`; };
 const pair = (fn, theme = 'light') => out.push(`<div class="pair"><div class="panel${theme === 'dark' ? ' dark' : ''}"><div class="tag">English · LTR</div>${withLang('en', fn, theme)}</div><div class="panel${theme === 'dark' ? ' dark' : ''}"><div class="tag">العربية · RTL</div>${withLang('ar', fn, theme)}</div></div>`);
 const one = (fn, cls = '') => out.push(`<div class="panel ${cls}">${withLang('en', fn)}</div>`);
+
+/* 0. Logo */
+sec('Logo', 'App icon from the supplied artwork (<code>logo.jpeg</code>), cropped to the rounded square. Files: <code>assets/logo.png</code> (512), <code>assets/apple-touch-icon.png</code> (180), <code>assets/favicon.png</code> (64).');
+out.push(`<div class="panel row-w" style="align-items:center;gap:32px">${[144, 96, 64, 40].map((s) => `<div style="text-align:center;font-size:12px;color:#64748B"><div class="app ds">${UI.mark(s)}</div>${s}px</div>`).join('')}
+  <div class="panel dark" style="text-align:center;font-size:12px;color:#94A3B8"><div class="app ds">${UI.mark(96)}</div>on dark</div></div>`);
 
 /* 1. Color */
 sec('Color variables', 'All colors are variables in <code>css/tokens.css</code>. Dark mode swaps the same names. Primary carries most interactive emphasis, neutrals the rest, red is reserved for safety and danger. <code>*-text</code> variants keep small text at WCAG AA on tinted backgrounds.');
