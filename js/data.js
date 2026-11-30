@@ -1,4 +1,4 @@
-/* FixIt Home — content data.
+/* Mend it — content data.
    BRANDS is the single hotline table (brief v2, section I). Update numbers/hours here only;
    every screen and component reads from it. Text pairs are [English, Arabic]. */
 
@@ -198,8 +198,8 @@ const FAQ = [
   { cat: 'diagnosis', q: ['What counts as a free diagnosis?', 'إيه اللي بيتحسب تشخيص مجاني؟'], a: ['Each result you receive counts as one. Cancelled or failed diagnoses don\'t count. You get 3 free every month.', 'كل نتيجة بتوصلك بتتحسب واحد. التشخيص اللي اتلغى أو فشل مش بيتحسب. ليك 3 مجانًا كل شهر.'] },
   { cat: 'repairs', q: ['Can I pause a repair and come back later?', 'ممكن أوقف التصليح وأكمّل بعدين؟'], a: ['Yes. Your progress saves automatically. Find it in Repairs or on the Home screen.', 'أيوه. تقدمك بيتحفظ تلقائيًا. هتلاقيه في التصليحات أو في الرئيسية.'] },
   { cat: 'repairs', q: ['Where do the brand hotlines come from?', 'أرقام خدمة العملاء جاية منين؟'], a: ['From each brand\'s official Egypt support page. Numbers can change, so check the brand\'s site before calling.', 'من صفحة الدعم الرسمية لكل ماركة في مصر. الأرقام ممكن تتغير، فاتأكد من موقع الماركة قبل ما تتصل.'] },
-  { cat: 'billing', q: ['How do I cancel FixIt Plus?', 'ألغي FixIt Plus إزاي؟'], a: ['Go to Profile, then Subscription, and tap Cancel. You keep Plus until the end of the period you paid for.', 'روح للحساب، وبعدين الاشتراك، ودوس إلغاء. هتفضل معاك المزايا لآخر المدة اللي دفعتها.'] },
-  { cat: 'billing', q: ['What do I get with FixIt Plus?', 'إيه اللي بآخده مع FixIt Plus؟'], a: ['Unlimited diagnoses, every guided fix, priority chat support and offline guides.', 'تشخيص بلا حدود، وكل خطوات التصليح، ودعم بالشات بأولوية، وأدلة تشتغل من غير نت.'] },
+  { cat: 'billing', q: ['How do I cancel Mend it Plus?', 'ألغي Mend it Plus إزاي؟'], a: ['Go to Profile, then Subscription, and tap Cancel. You keep Plus until the end of the period you paid for.', 'روح للحساب، وبعدين الاشتراك، ودوس إلغاء. هتفضل معاك المزايا لآخر المدة اللي دفعتها.'] },
+  { cat: 'billing', q: ['What do I get with Mend it Plus?', 'إيه اللي بآخده مع Mend it Plus؟'], a: ['Unlimited diagnoses, every guided fix, priority chat support and offline guides.', 'تشخيص بلا حدود، وكل خطوات التصليح، ودعم بالشات بأولوية، وأدلة تشتغل من غير نت.'] },
   { cat: 'account', q: ['How do I change the language?', 'أغيّر اللغة إزاي؟'], a: ['Go to Profile, then Language. Switch between Arabic and English anytime.', 'روح للحساب، وبعدين اللغة. تقدر تبدّل بين العربي والإنجليزي في أي وقت.'] },
   { cat: 'account', q: ['How do I delete my account?', 'أمسح حسابي إزاي؟'], a: ['Go to Profile, then Delete account. This removes your data and can\'t be undone.', 'روح للحساب، وبعدين مسح الحساب. ده بيمسح بياناتك ومينفعش يترجع.'] },
 ];

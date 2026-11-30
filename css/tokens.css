@@ -1,4 +1,4 @@
-/* FixIt Home — design tokens (the "variables" collection).
+/* Mend it — design tokens (the "variables" collection).
    Every component reads from these; dark mode and text scaling only swap values here. */
 
 :root, .theme-light {

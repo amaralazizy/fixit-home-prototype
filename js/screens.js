@@ -1,4 +1,4 @@
-/* FixIt Home — screens. Each returns the full .screen markup for the current state S. */
+/* Mend it — screens. Each returns the full .screen markup for the current state S. */
 
 const SCREENS = {};
 const offlineBanner = () => S.offline ? `<div class="banner-top">${UI.banner({ kind: 'warning', ic: 'wifi-off', title: T('No internet. Your progress is saved.', 'مفيش إنترنت. تقدمك محفوظ.'), text: T('We\'ll reconnect automatically. Saved guides still work.', 'هنتصل تاني تلقائيًا. الأدلة المحفوظة شغالة عادي.'), action: UI.btn({ label: T('Try again', 'حاول تاني'), kind: 'text', full: false, a: 'retryNet' }) })}</div>` : '';
@@ -11,7 +11,7 @@ SCREENS.splash = () => `
     ${UI.statusbar(true)}
     <div class="grow stack center" style="justify-content:center;gap:20px;color:var(--on-primary)">
       ${UI.mark(144)}
-      <h1 class="t-display" style="font-size:32px;line-height:40px">FixIt Home</h1>
+      <h1 class="t-display" style="font-size:32px;line-height:40px">Mend it</h1>
       <p class="t-body" style="opacity:.92;max-width:260px;text-align:center">${T('Fix home appliances safely, step by step', 'صلّح أجهزة بيتك بأمان، خطوة بخطوة')}</p>
     </div>
     <div class="stack center" style="padding-bottom:56px;color:var(--on-primary);gap:10px"><span class="spinner" style="width:28px;height:28px"></span><span class="t-caption" style="opacity:.85">${T('Loading', 'جاري التحميل')}</span></div>
@@ -180,7 +180,7 @@ SCREENS.problem = () => {
     <div class="actionbar">
       ${S.hint ? UI.hint(T('Add a photo, a short note or pick a problem to continue', 'ضيف صورة أو ملاحظة قصيرة أو اختار مشكلة عشان تكمّل'), 'warn', 'info') : ''}
       ${UI.btn({ label: T('Diagnose', 'شخّص المشكلة'), ic: 'search', a: 'diagnose', id: 'diagBtn' })}
-      <p class="t-caption c-2 ab-note">${S.plan ? T('Unlimited with FixIt Plus', 'بلا حدود مع FixIt Plus') : T(`Uses 1 of your ${left} free diagnoses left`, `هيستخدم 1 من ${left} تشخيصات مجانية فاضلة`)}</p>
+      <p class="t-caption c-2 ab-note">${S.plan ? T('Unlimited with Mend it Plus', 'بلا حدود مع Mend it Plus') : T(`Uses 1 of your ${left} free diagnoses left`, `هيستخدم 1 من ${left} تشخيصات مجانية فاضلة`)}</p>
     </div>
   </div>`;
 };
@@ -377,7 +377,7 @@ SCREENS.paywall = () => {
     ${UI.statusbar()}
     <header class="topbar"><div class="tb-side"></div><div class="grow"></div><div class="tb-side end">${UI.iconBtn({ ic: 'x', a: 'closePaywall', label: T('Close', 'إغلاق') })}</div></header>
     <div class="content stack gap-4">
-      <div class="stack center gap-3">${UI.mark(64)}<h1 class="t-display" style="text-align:center">${T('Fix more with FixIt Plus', 'صلّح أكتر مع FixIt Plus')}</h1>
+      <div class="stack center gap-3">${UI.mark(64)}<h1 class="t-display" style="text-align:center">${T('Fix more with Mend it Plus', 'صلّح أكتر مع Mend it Plus')}</h1>
         <p class="t-body c-2" style="text-align:center">${T("You've seen how it works. Get help every time something breaks.", 'شفت بيشتغل إزاي. خليك جاهز كل ما حاجة تعطل.')}</p></div>
       <ul class="card stack gap-3" style="margin:0;list-style:none">${benefits.map(([b, ic]) => `<li class="row">${`<span class="tile" style="width:36px;height:36px">${icon(ic, 18)}</span>`}<span class="t-body">${b}</span></li>`).join('')}</ul>
       <div class="stack gap-4" role="radiogroup" aria-label="${T('Choose a plan', 'اختار الباقة')}" style="margin-top:8px">
@@ -462,7 +462,7 @@ SCREENS.profile = () => {
     </button>
     <div class="card row mt-3" style="background:var(--primary-10);border-color:transparent">
       ${icon('star', 24, 'c-primary')}
-      <span class="grow stack"><span class="t-body t-strong">${S.plan ? T(`FixIt Plus · ${S.plan === 'yearly' ? 'Yearly' : 'Monthly'}`, `FixIt Plus · ${S.plan === 'yearly' ? 'سنوي' : 'شهري'}`) : T('Free plan', 'الباقة المجانية')}</span>
+      <span class="grow stack"><span class="t-body t-strong">${S.plan ? T(`Mend it Plus · ${S.plan === 'yearly' ? 'Yearly' : 'Monthly'}`, `Mend it Plus · ${S.plan === 'yearly' ? 'سنوي' : 'شهري'}`) : T('Free plan', 'الباقة المجانية')}</span>
       <span class="t-caption c-2">${S.plan ? T('Unlimited diagnoses', 'تشخيص بلا حدود') : T(`${left} of 3 free diagnoses left this month`, `فاضلك ${left} من 3 تشخيصات الشهر ده`)}</span></span>
       ${S.plan ? '' : UI.btn({ label: T('Upgrade', 'ترقية'), kind: 'text', full: false, a: 'go:paywall' })}
     </div>
@@ -487,7 +487,7 @@ SCREENS.profile = () => {
     <h2 class="group-title">${T('About', 'عن التطبيق')}</h2>
     <div class="list">
       ${UI.li({ ic: 'lock', title: T('Privacy', 'الخصوصية'), a: 'sheet:privacy' })}
-      ${UI.li({ ic: 'info', title: T('About FixIt Home', 'عن FixIt Home'), value: num('1.0.0'), a: 'sheet:about' })}
+      ${UI.li({ ic: 'info', title: T('About Mend it', 'عن Mend it'), value: num('1.0.0'), a: 'sheet:about' })}
     </div>
     <div class="list mt-6">${UI.li({ ic: 'logout', title: T('Sign out', 'تسجيل الخروج'), a: 'signout', chevron: false })}${UI.li({ ic: 'trash', title: T('Delete account', 'مسح الحساب'), danger: true, chevron: false, a: 'modal:delete' })}</div>
   </div>
@@ -551,11 +551,11 @@ SCREENS.chat = () => {
     <header class="chat-head">
       ${UI.iconBtn({ ic: 'arrow-left', a: 'back', label: T('Back', 'رجوع') })}
       <span class="avatar">${icon('headset', 20)}<i class="online${online ? '' : ' off'}"></i></span>
-      <div class="grow" style="padding-inline-start:4px"><div class="t-body t-strong">FixIt Support</div>
+      <div class="grow" style="padding-inline-start:4px"><div class="t-body t-strong">Mend it Support</div>
         <div class="t-caption c-2">${online ? T('Online, replies in a few minutes', 'أونلاين، بنرد خلال دقايق') : T('Offline, we reply within a few hours', 'أوفلاين، بنرد خلال كام ساعة')}</div></div>
       ${UI.iconBtn({ ic: 'phone', a: BRANDS[S.brand] ? `brandSheet:${S.brand}` : 'go:brandSupport', label: T('Call brand hotline', 'اتصل بخط الماركة'), cls: 'tinted' })}
     </header>
-    ${empty ? '' : `<div class="ticket"><span class="t-caption c-2">${T('Ticket', 'تذكرة')}</span><span class="t-caption t-strong num">#FX-20431</span>${UI.badge(stLabel)}<span class="grow"></span>${UI.btn({ label: T('View details', 'التفاصيل'), kind: 'text', full: false, a: 'sheet:ticket' })}</div>`}
+    ${empty ? '' : `<div class="ticket"><span class="t-caption c-2">${T('Ticket', 'تذكرة')}</span><span class="t-caption t-strong num">#MI-20431</span>${UI.badge(stLabel)}<span class="grow"></span>${UI.btn({ label: T('View details', 'التفاصيل'), kind: 'text', full: false, a: 'sheet:ticket' })}</div>`}
     ${online ? '' : `<div style="padding:12px 16px 0">${UI.banner({ kind: 'info', ic: 'clock', text: T("We're offline now. Leave a message and we'll reply within a few hours.", 'إحنا أوفلاين دلوقتي. سيب رسالتك وهنرد عليك خلال كام ساعة.') })}</div>`}
     <div class="msgs" id="msgs" aria-live="polite">${msgs}
       ${c.typing ? `<div class="msg in"><span class="avatar sm">${icon('headset', 14)}</span><div><div class="bubble typing" aria-hidden="true"><i></i><i></i><i></i></div><div class="meta">${T('Support is typing', 'الدعم بيكتب')}</div></div></div>` : ''}
@@ -637,7 +637,7 @@ SCREENS.reportSent = () => `<div class="screen">
   ${UI.statusbar()}${UI.topbar({ title: '', back: 'close' })}
   <div class="content stack" style="justify-content:center">
     ${UI.empty({ ic: 'check-circle', title: T('Thanks, we got it', 'شكرًا، البلاغ وصل'), text: T("We'll reply in your support chat within a few hours.", 'هنرد عليك في شات الدعم خلال كام ساعة.') })}
-    <div class="card row" style="justify-content:center"><span class="c-2">${T('Ticket number', 'رقم التذكرة')}</span><b class="num">#FX-20457</b></div>
+    <div class="card row" style="justify-content:center"><span class="c-2">${T('Ticket number', 'رقم التذكرة')}</span><b class="num">#MI-20457</b></div>
   </div>
   <div class="actionbar">${UI.btn({ label: T('Open support chat', 'افتح شات الدعم'), ic: 'message', a: 'go:chat' })}${UI.btn({ label: T('Back to Help', 'ارجع للمساعدة'), kind: 'text', a: 'go:help' })}</div>
 </div>`;

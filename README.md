@@ -1,4 +1,4 @@
-# FixIt Home: clickable prototype
+# Mend it: clickable prototype
 
 The brief asked for a Figma file. This folder is an HTML/CSS/JS version of it: real, clickable screens at 390 × 844, built from one shared design system.
 

@@ -1,4 +1,4 @@
-/* FixIt Home — bottom sheets and modals. */
+/* Mend it — bottom sheets and modals. */
 
 const SHEETS = {};
 const radioRow = (on, label, a, sub = '') => `<button class="check-row" role="radio" aria-checked="${on}" data-a="${a}"><span class="radio${on ? ' on' : ''}"></span><span class="grow stack"><span>${label}</span>${sub ? `<span class="t-caption c-2">${sub}</span>` : ''}</span></button>`;
@@ -35,7 +35,7 @@ SHEETS.limit = () => UI.sheet(`
     <p class="t-body c-2" style="text-align:center">${T('Your 3 free diagnoses come back on December 1. Your saved guides and brand hotlines still work anytime.', 'التشخيصات المجانية الـ3 هترجع يوم 1 ديسمبر. أدلتك المحفوظة وخطوط الماركات شغالة في أي وقت.')}</p></div>
     ${UI.progress(0, true, '')}
     <p class="t-caption c-2" style="text-align:center">${T('0 of 3 free diagnoses left this month', 'فاضلك 0 من 3 تشخيصات مجانية الشهر ده')}</p>
-    ${UI.btn({ label: T('See FixIt Plus plans', 'شوف باقات FixIt Plus'), a: 'go:paywall' })}
+    ${UI.btn({ label: T('See Mend it Plus plans', 'شوف باقات Mend it Plus'), a: 'go:paywall' })}
     ${UI.btn({ label: T('Remind me on Dec 1', 'فكّرني يوم 1 ديسمبر'), ic: 'bell', kind: 'secondary', a: 'remindReset' })}
     ${UI.btn({ label: T('Call a brand hotline instead', 'اتصل بخط الماركة بدل كده'), kind: 'text', a: 'go:brandSupport' })}
   </div>`, { title: T("You've used this month's free diagnoses", 'استخدمت التشخيصات المجانية بتاعة الشهر ده') });
@@ -102,7 +102,7 @@ SHEETS.account = () => UI.sheet(`
 
 SHEETS.subscription = () => UI.sheet(`
   <div class="stack gap-4">
-    <div class="card stack gap-1"><span class="t-heading">FixIt Plus · ${S.plan === 'yearly' ? T('Yearly', 'سنوي') : T('Monthly', 'شهري')}</span>
+    <div class="card stack gap-1"><span class="t-heading">Mend it Plus · ${S.plan === 'yearly' ? T('Yearly', 'سنوي') : T('Monthly', 'شهري')}</span>
     <span class="t-caption c-2">${T(`Renews ${S.plan === 'yearly' ? '30 Nov 2027' : '30 Dec 2026'}`, `بيتجدد ${S.plan === 'yearly' ? '30 نوفمبر 2027' : '30 ديسمبر 2026'}`)}</span></div>
     <p class="t-body c-2">${T('You manage billing in your App Store or Google Play account. If you cancel, you keep Plus until the end of this period.', 'الدفع بيتدار من حسابك على App Store أو Google Play. لو لغيت، هتفضل معاك المزايا لآخر المدة.')}</p>
     ${UI.btn({ label: T('Manage in store', 'إدارة من المتجر'), ic: 'external', kind: 'secondary', a: 'closeSheet' })}
@@ -111,7 +111,7 @@ SHEETS.subscription = () => UI.sheet(`
 
 const textSheet = (title, paras) => UI.sheet(`<div class="stack gap-3">${paras.map((p) => `<p class="t-body">${p}</p>`).join('')}</div>`, { title });
 SHEETS.disclaimer = () => textSheet(T('Safety disclaimer', 'إخلاء مسؤولية الأمان'), [
-  T('FixIt Home gives general guidance for simple, low-risk checks. It does not replace a qualified technician.', 'FixIt Home بيقدّم إرشادات عامة لفحوصات بسيطة وقليلة المخاطر. ومش بديل عن الفني المتخصص.'),
+  T('Mend it gives general guidance for simple, low-risk checks. It does not replace a qualified technician.', 'Mend it بيقدّم إرشادات عامة لفحوصات بسيطة وقليلة المخاطر. ومش بديل عن الفني المتخصص.'),
   T('Always unplug the appliance or switch off its breaker before touching it. Never open sealed parts, gas lines or high-voltage parts such as microwave casings.', 'افصل الجهاز أو اقفل المفتاح بتاعه دايمًا قبل ما تلمسه. متفتحش أبدًا الأجزاء المقفولة أو خطوط الغاز أو الأجزاء اللي فيها كهربا عالية زي غطا الميكروويف.'),
   T('If something smells burnt, sparks or feels unsafe, stop and call a professional. Repairs may affect your warranty, so check with the brand first.', 'لو فيه ريحة حريق أو شرار أو حسيت إن فيه خطر، وقّف وكلّم فني. التصليح ممكن يأثر على الضمان، فاسأل الماركة الأول.'),
 ]);
@@ -119,7 +119,7 @@ SHEETS.privacy = () => textSheet(T('Privacy', 'الخصوصية'), [
   T('Your photos and notes are used only to diagnose your appliance and are never sold.', 'صورك وملاحظاتك بتتستخدم بس لتشخيص جهازك ومبتتباعش أبدًا.'),
   T('You can download or delete your data anytime from Profile.', 'تقدر تنزّل بياناتك أو تمسحها في أي وقت من حسابك.'),
 ]);
-SHEETS.about = () => textSheet(T('About FixIt Home', 'عن FixIt Home'), [
+SHEETS.about = () => textSheet(T('About Mend it', 'عن Mend it'), [
   T('Version 1.0.0. Made to help everyone fix home appliances safely.', 'إصدار 1.0.0. معمول عشان يساعد الكل يصلّح أجهزة البيت بأمان.'),
   T('Brand hotlines were checked on each brand\'s official Egypt page in November 2026.', 'خطوط الماركات اتراجعت على الصفحة الرسمية لكل ماركة في مصر في نوفمبر 2026.'),
 ]);
@@ -142,7 +142,7 @@ SHEETS.attach = () => UI.sheet(`<div class="list">
 
 SHEETS.ticket = () => {
   const c = S.chat;
-  const rows = [[T('Ticket', 'التذكرة'), num('#FX-20431')], [T('Status', 'الحالة'), UI.badge(c.ticketStatus)], [T('Created', 'اتعملت'), fmtDate('2026-11-30', { day: 'numeric', month: 'short', year: 'numeric' })], [T('Appliance', 'الجهاز'), applName(S.appliance || 'washer')], [T('Brand', 'الماركة'), brandName(S.brand || 'lg')]];
+  const rows = [[T('Ticket', 'التذكرة'), num('#MI-20431')], [T('Status', 'الحالة'), UI.badge(c.ticketStatus)], [T('Created', 'اتعملت'), fmtDate('2026-11-30', { day: 'numeric', month: 'short', year: 'numeric' })], [T('Appliance', 'الجهاز'), applName(S.appliance || 'washer')], [T('Brand', 'الماركة'), brandName(S.brand || 'lg')]];
   return UI.sheet(`<div class="stack gap-4">
     <div class="list">${rows.map(([k, v]) => `<div class="li"><span class="grow c-2">${k}</span><span class="t-strong">${v}</span></div>`).join('')}</div>
     ${c.ticketStatus === 'resolved' ? UI.banner({ kind: 'success', text: T('This ticket is closed. Send a message to reopen it.', 'التذكرة دي اتقفلت. ابعت رسالة عشان تفتحها تاني.') }) : UI.btn({ label: T('Close ticket', 'اقفل التذكرة'), kind: 'secondary', a: 'closeTicket' })}

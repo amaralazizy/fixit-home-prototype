@@ -1,4 +1,4 @@
-/* FixIt Home — reusable components. Each returns an HTML string.
+/* Mend it — reusable components. Each returns an HTML string.
    Interaction is wired with data-a="action:arg" (see app.js). */
 
 const isAr = () => S.lang === 'ar';
@@ -232,14 +232,14 @@ UI.brandSupportBody = (id, hoursText, copyA, size = 'full') => {
 UI.appSupportCard = () => `
   <div class="bsc">
     <div class="row"><span class="avatar">${icon('headset', 20)}</span>
-      <div class="grow"><div class="t-heading">${T('FixIt Support', 'دعم FixIt')}</div>
+      <div class="grow"><div class="t-heading">${T('Mend it Support', 'دعم Mend it')}</div>
       <div class="t-caption c-2">${T("We'll help you find the right service center", 'هنساعدك توصل لمركز الخدمة المناسب')}</div></div></div>
     ${UI.btn({ label: T('Chat with support', 'كلّم الدعم'), ic: 'message', a: 'go:chat', sm: true, kind: 'secondary' })}
     <div class="bsc-meta">${icon('clock', 18)}<span>${T('We usually reply within a few hours', 'بنرد عادةً خلال كام ساعة')}</span></div>
   </div>`;
 
 UI.freeMeter = () => {
-  if (S.plan) return `<div class="card row">${icon('star', 22, 'c-primary')}<span class="grow t-body t-strong">${T('FixIt Plus · Unlimited diagnoses', 'FixIt Plus · تشخيص بلا حدود')}</span></div>`;
+  if (S.plan) return `<div class="card row">${icon('star', 22, 'c-primary')}<span class="grow t-body t-strong">${T('Mend it Plus · Unlimited diagnoses', 'Mend it Plus · تشخيص بلا حدود')}</span></div>`;
   const left = Math.max(0, 3 - S.freeUsed);
   return `<div class="card stack gap-2">
     <div class="row-between"><span class="t-body t-strong">${T(`${left} of 3 free diagnoses left this month`, `فاضلك ${left} من 3 تشخيصات مجانية الشهر ده`)}</span></div>

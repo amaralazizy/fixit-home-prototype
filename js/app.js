@@ -1,4 +1,4 @@
-/* FixIt Home — state, rendering, navigation, actions, and screen presets. */
+/* Mend it — state, rendering, navigation, actions, and screen presets. */
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const QS = new URLSearchParams(location.search);
@@ -249,7 +249,7 @@ const A = {
   copySummary: () => { try { navigator.clipboard.writeText(`${applName(S.appliance)} · ${brandName(S.brand || 'unknown')} · ${S.model} · ${L(diagFor(S.appliance).cause)}`); } catch (e) {} toast(T('Summary copied', 'الملخص اتنسخ'), 'copy'); },
   closePaywall: () => { S.paying = false; back(); },
   plan: (p) => { S.paywallPlan = p; render(); },
-  subscribe: () => { S.paying = true; render(); later(() => { S.paying = false; S.plan = S.paywallPlan; back(); toast(T("You're on FixIt Plus. Enjoy unlimited diagnoses.", 'إنت دلوقتي على FixIt Plus. استمتع بتشخيص بلا حدود.'), 'star'); }, 1400); },
+  subscribe: () => { S.paying = true; render(); later(() => { S.paying = false; S.plan = S.paywallPlan; back(); toast(T("You're on Mend it Plus. Enjoy unlimited diagnoses.", 'إنت دلوقتي على Mend it Plus. استمتع بتشخيص بلا حدود.'), 'star'); }, 1400); },
   restore: () => toast(T('No previous purchase found on this account', 'ملقيناش اشتراك سابق على الحساب ده'), 'info'),
   repairFilter: (f) => { S.repairFilter = f; S.swiped = null; render(); },
   clearRepairFilters: () => { S.repairFilter = 'all'; S.repairQ = ''; render(); },
